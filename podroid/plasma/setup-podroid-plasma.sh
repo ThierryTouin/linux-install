@@ -32,11 +32,9 @@ apk add \
     xf86-video-fbdev \
     xf86-input-libinput
 
-echo "=== Installation des applications ==="
-apk add \
-    firefox \
-    chromium \
-    code-oss
+# Installation des applications communes
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+. "$SCRIPT_DIR/../install-apps.sh"
 
 echo ""
 echo "=== Installation terminée ==="

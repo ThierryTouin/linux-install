@@ -28,11 +28,9 @@ apk add \
     adwaita-icon-theme \
     font-dejavu
 
-echo "=== Installation des applications ==="
-apk add \
-    firefox \
-    chromium \
-    code-oss
+# Installation des applications communes
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+. "$SCRIPT_DIR/../install-apps.sh"
 
 echo ""
 echo "=== Installation terminée ==="

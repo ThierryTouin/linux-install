@@ -21,13 +21,20 @@ chmod 700 "$XDG_RUNTIME_DIR"
 
 export DBUS_SESSION_BUS_ADDRESS="$(dbus-daemon --session --fork --print-address)"
 
-# Lancement de Plasma
+# Lancement de Plasma via xinit
 if command -v startplasma-x11 > /dev/null 2>&1; then
-    startplasma-x11 &
+    xinit /usr/bin/startplasma-x11 -- :0 &
+elif command -v startplasma-wayland > /dev/null 2>&1; then
+    startplasma-wayland &
 else
-    echo "ERREUR : startplasma-x11 introuvable."
-    echo "Vérifiez que plasma-workspace est bien installé :"
-    echo "  apk add plasma-workspace xorg-server xinit"
+    echo "ERREUR : Aucune commande startplasma trouvée."
+    echo ""
+    echo "Vérification :"
+    apk info -L plasma-workspace 2>/dev/null | grep startplasma || true
+    find / -name "startplasma*" 2>/dev/null || echo "  Aucun fichier startplasma trouvé."
+    echo ""
+    echo "Essayez :"
+    echo "  apk add plasma-workspace"
     exit 1
 fi
 
