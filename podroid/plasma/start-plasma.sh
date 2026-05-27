@@ -22,7 +22,14 @@ chmod 700 "$XDG_RUNTIME_DIR"
 export DBUS_SESSION_BUS_ADDRESS="$(dbus-daemon --session --fork --print-address)"
 
 # Lancement de Plasma
-startplasma-x11 &
+if command -v startplasma-x11 > /dev/null 2>&1; then
+    startplasma-x11 &
+else
+    echo "ERREUR : startplasma-x11 introuvable."
+    echo "Vérifiez que plasma-workspace est bien installé :"
+    echo "  apk add plasma-workspace xorg-server xinit"
+    exit 1
+fi
 
 echo ""
 echo "=== Plasma démarré ==="

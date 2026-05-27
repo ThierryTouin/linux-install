@@ -26,7 +26,11 @@ apk add \
     dbus \
     breeze \
     breeze-icons \
-    font-dejavu
+    font-dejavu \
+    xorg-server \
+    xinit \
+    xf86-video-fbdev \
+    xf86-input-libinput
 
 echo "=== Installation des applications ==="
 apk add \

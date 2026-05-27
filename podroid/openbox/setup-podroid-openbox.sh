@@ -20,7 +20,6 @@ apk upgrade
 echo "=== Installation d'Openbox et dépendances ==="
 apk add \
     openbox \
-    obconf \
     tint2 \
     feh \
     xterm \
