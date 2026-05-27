@@ -2,7 +2,7 @@
 
 set -e
 
-echo "=== Installation du bureau XFCE pour Podroid ==="
+echo "=== Installation du bureau Plasma (KDE) pour Podroid ==="
 
 # Vérifier root
 if [ "$(id -u)" -ne 0 ]; then
@@ -17,21 +17,28 @@ echo "=== Mise à jour des paquets ==="
 apk update
 apk upgrade
 
-echo "=== Installation de XFCE et dépendances ==="
+echo "=== Installation de Plasma et dépendances ==="
 apk add \
-    xfce4 \
-    xfce4-terminal \
-    xfce4-screensaver \
+    plasma-desktop \
+    plasma-workspace \
+    sddm \
+    konsole \
     dbus \
-    adw-gtk3 \
-    adwaita-xfce-icon-theme \
+    breeze \
+    breeze-icons \
     font-dejavu
+
+echo "=== Installation des applications ==="
+apk add \
+    firefox \
+    chromium \
+    code-oss
 
 echo ""
 echo "=== Installation terminée ==="
 echo ""
-echo "Pour démarrer XFCE :"
-echo "   ./start-xfce4.sh"
+echo "Pour démarrer Plasma :"
+echo "   ./start-plasma.sh"
 echo ""
 echo "Pour changer le scaling :"
 echo "   Smartphone : ./set-phone.sh"
