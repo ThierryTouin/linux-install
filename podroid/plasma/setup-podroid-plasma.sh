@@ -34,7 +34,7 @@ apk add \
 
 # Installation des applications communes
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-. "$SCRIPT_DIR/../install-apps.sh"
+. "$SCRIPT_DIR/../common/install-apps.sh"
 
 echo ""
 echo "=== Installation terminée ==="

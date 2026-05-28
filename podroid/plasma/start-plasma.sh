@@ -2,7 +2,13 @@
 
 set -e
 
+# Fichier de log
+LOG_DIR="$(cd "$(dirname "$0")" && pwd)/logs"
+mkdir -p "$LOG_DIR"
+LOG_FILE="$LOG_DIR/plasma-session.log"
+
 echo "=== Démarrage de Plasma (KDE) ==="
+echo "Logs : $LOG_FILE"
 
 # Configuration de dbus
 mkdir -p /run/dbus
@@ -11,7 +17,7 @@ if [ ! -f /var/lib/dbus/machine-id ]; then
 fi
 
 # Lancement de dbus system
-dbus-daemon --system --nofork --nopidfile &
+dbus-daemon --system --nofork --nopidfile >> "$LOG_FILE" 2>&1 &
 sleep 1
 
 # Variables d'environnement
@@ -23,9 +29,9 @@ export DBUS_SESSION_BUS_ADDRESS="$(dbus-daemon --session --fork --print-address)
 
 # Lancement de Plasma via xinit
 if command -v startplasma-x11 > /dev/null 2>&1; then
-    xinit /usr/bin/startplasma-x11 -- :0 &
+    xinit /usr/bin/startplasma-x11 -- :0 >> "$LOG_FILE" 2>&1 &
 elif command -v startplasma-wayland > /dev/null 2>&1; then
-    startplasma-wayland &
+    startplasma-wayland >> "$LOG_FILE" 2>&1 &
 else
     echo "ERREUR : Aucune commande startplasma trouvée."
     echo ""

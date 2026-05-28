@@ -2,7 +2,13 @@
 
 set -e
 
+# Fichier de log
+LOG_DIR="$(cd "$(dirname "$0")" && pwd)/logs"
+mkdir -p "$LOG_DIR"
+LOG_FILE="$LOG_DIR/xfce4-session.log"
+
 echo "=== Démarrage de XFCE4 ==="
+echo "Logs : $LOG_FILE"
 
 # Configuration de dbus
 mkdir -p /run/dbus
@@ -11,7 +17,7 @@ if [ ! -f /var/lib/dbus/machine-id ]; then
 fi
 
 # Lancement de dbus system
-dbus-daemon --system --nofork --nopidfile &
+dbus-daemon --system --nofork --nopidfile >> "$LOG_FILE" 2>&1 &
 sleep 1
 
 # Variables d'environnement
@@ -21,8 +27,11 @@ chmod 700 "$XDG_RUNTIME_DIR"
 
 export DBUS_SESSION_BUS_ADDRESS="$(dbus-daemon --session --fork --print-address)"
 
+# Désactiver DPMS (non supporté en conteneur)
+xset s off -dpms 2>/dev/null || true
+
 # Lancement de XFCE
-startxfce4 &
+startxfce4 >> "$LOG_FILE" 2>&1 &
 
 echo ""
 echo "=== XFCE4 démarré ==="

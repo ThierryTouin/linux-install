@@ -27,9 +27,13 @@ apk add \
     adwaita-xfce-icon-theme \
     font-dejavu
 
+# Stub pm-is-supported (inutile en conteneur, évite les warnings xfce4-session)
+printf '#!/bin/sh\nexit 1\n' > /usr/bin/pm-is-supported
+chmod +x /usr/bin/pm-is-supported
+
 # Installation des applications communes
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-. "$SCRIPT_DIR/../install-apps.sh"
+. "$SCRIPT_DIR/../common/install-apps.sh"
 
 echo ""
 echo "=== Installation terminée ==="
