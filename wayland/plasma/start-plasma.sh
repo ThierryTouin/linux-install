@@ -7,7 +7,7 @@ LOG_DIR="$(cd "$(dirname "$0")" && pwd)/logs"
 mkdir -p "$LOG_DIR"
 LOG_FILE="$LOG_DIR/plasma-session.log"
 
-echo "=== Démarrage de Plasma (KDE) ==="
+echo "=== Démarrage de Plasma (Wayland) ==="
 echo "Logs : $LOG_FILE"
 
 # Configuration de dbus
@@ -25,27 +25,21 @@ export XDG_RUNTIME_DIR="/tmp/runtime-$(whoami)"
 mkdir -p "$XDG_RUNTIME_DIR"
 chmod 700 "$XDG_RUNTIME_DIR"
 
+export XDG_SESSION_TYPE=wayland
 export DBUS_SESSION_BUS_ADDRESS="$(dbus-daemon --session --fork --print-address)"
 
-# Lancement de Plasma via xinit
-if command -v startplasma-x11 > /dev/null 2>&1; then
-    xinit /usr/bin/startplasma-x11 -- :0 >> "$LOG_FILE" 2>&1 &
-elif command -v startplasma-wayland > /dev/null 2>&1; then
+# Lancement de Plasma Wayland
+if command -v startplasma-wayland > /dev/null 2>&1; then
     startplasma-wayland >> "$LOG_FILE" 2>&1 &
 else
-    echo "ERREUR : Aucune commande startplasma trouvée."
+    echo "ERREUR : startplasma-wayland introuvable."
     echo ""
-    echo "Vérification :"
-    apk info -L plasma-workspace 2>/dev/null | grep startplasma || true
-    find / -name "startplasma*" 2>/dev/null || echo "  Aucun fichier startplasma trouvé."
-    echo ""
-    echo "Essayez :"
-    echo "  apk add plasma-workspace"
+    echo "Essayez d'installer plasma-workspace via votre gestionnaire de paquets."
     exit 1
 fi
 
 echo ""
-echo "=== Plasma démarré ==="
+echo "=== Plasma Wayland démarré ==="
 echo ""
 echo "Pour changer le scaling :"
 echo "  Smartphone : ./set-phone.sh"

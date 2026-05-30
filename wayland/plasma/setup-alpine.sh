@@ -2,7 +2,7 @@
 
 set -e
 
-echo "=== Installation du bureau Plasma (KDE) pour Podroid ==="
+echo "=== Installation du bureau Plasma (KDE Wayland) ==="
 
 # Vérifier root
 if [ "$(id -u)" -ne 0 ]; then
@@ -17,29 +17,36 @@ echo "=== Mise à jour des paquets ==="
 apk update
 apk upgrade
 
-echo "=== Installation de Plasma et dépendances ==="
+echo "=== Installation de Plasma Wayland et dépendances ==="
 apk add \
     plasma-desktop \
     plasma-workspace \
-    sddm \
+    kwin \
     konsole \
     dbus \
     breeze \
     breeze-icons \
     font-dejavu \
-    xorg-server \
-    xinit \
-    xf86-video-fbdev \
-    xf86-input-libinput
+    wayland \
+    wayland-protocols \
+    qt5-qtwayland \
+    qt6-qtwayland \
+    xwayland \
+    seatd \
+    elogind
+
+# Activer seatd (nécessaire pour Wayland sans root)
+rc-update add seatd default 2>/dev/null || true
+rc-service seatd start 2>/dev/null || true
 
 # Installation des applications communes
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-. "$SCRIPT_DIR/../common/install-apps.sh"
+. "$SCRIPT_DIR/../common/install-apps-alpine.sh"
 
 echo ""
 echo "=== Installation terminée ==="
 echo ""
-echo "Pour démarrer Plasma :"
+echo "Pour démarrer Plasma Wayland :"
 echo "   ./start-plasma.sh"
 echo ""
 echo "Pour changer le scaling :"
