@@ -2,7 +2,7 @@
 
 set -e
 
-echo "=== Installation du bureau COSMIC (Pop!_OS) ==="
+echo "=== Installation du bureau COSMIC (Debian/Ubuntu/Pop!_OS) ==="
 
 # Vérifier root
 if [ "$(id -u)" -ne 0 ]; then
